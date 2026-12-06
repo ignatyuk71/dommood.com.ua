@@ -417,7 +417,7 @@
                                     </div>
                                     <div class="product-service-info__note">
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v10H4z"/><path d="M15 10h3.5l1.5 2.2V17h-5z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>
-                                        <span>Безкоштовна доставка та повернення: <span>Для всіх замовлень від {{ $formatMoney($freeDeliveryThreshold, 'UAH') }}</span></span>
+                                        <span>Безкоштовна доставка <span>від {{ $formatMoney($freeDeliveryThreshold, 'UAH') }}</span></span>
                                     </div>
                                     <div
                                         class="product-service-info__free"
@@ -465,11 +465,7 @@
                                         <details>
                                             <summary>Оплата</summary>
                                             <div class="product-service-accordion__body">
-                                                <ul>
-                                                    <li><span>Банківська картка</span> - оплата онлайн через сервіс LiqPay, Monobank або Приват24.</li>
-                                                    <li><span>Готівка</span> - при отриманні на відділенні Нової Пошти.</li>
-                                                    <li><span>Безготівковий розрахунок</span> - для юр. осіб та ФОП, видаємо рахунок-фактуру.</li>
-                                                </ul>
+                                                <p>Актуальний спосіб оплати наведено на сторінці <a href="{{ url('/oplata-i-dostavka') }}">«Оплата і доставка»</a>.</p>
                                             </div>
                                         </details>
                                         <details>
@@ -477,7 +473,7 @@
                                             <div class="product-service-accordion__body">
                                                 <ul>
                                                     <li>Обмін та повернення: протягом 14 днів згідно з законодавством України.</li>
-                                                    <li>Кошти повертаємо на картку протягом 1-3 робочих днів.</li>
+                                                    <li><a href="{{ url('/obmin-ta-povernennya') }}">Умови безкоштовного повернення і строки повернення коштів</a>.</li>
                                                 </ul>
                                             </div>
                                         </details>
@@ -546,7 +542,7 @@
                                                 <h3>Повернення</h3>
                                                 <ul>
                                                     <li>Повернення можливе протягом 14 днів згідно із законодавством України.</li>
-                                                    <li>Кошти повертаємо на картку протягом 1-3 робочих днів після перевірки товару.</li>
+                                                    <li><a href="{{ url('/obmin-ta-povernennya') }}">Умови безкоштовного повернення і строки повернення коштів</a>.</li>
                                                     <li>Для старту повернення напишіть нам у зручний месенджер і вкажіть номер замовлення.</li>
                                                 </ul>
                                             </article>
