@@ -350,7 +350,7 @@
             const payload = parameters || {};
             window.dataLayer.push(Object.assign({ event: eventName }, payload));
 
-            if (googleConfig.enabled && typeof window.gtag === 'function') {
+            if (googleConfig.direct_gtag && typeof window.gtag === 'function') {
                 window.gtag('event', eventName, payload);
             }
         };
@@ -364,7 +364,7 @@
             window.dataLayer.push({ ecommerce: null });
             window.dataLayer.push({ event: eventName, ecommerce: payload });
 
-            if (googleConfig.enabled && typeof window.gtag === 'function') {
+            if (googleConfig.direct_gtag && typeof window.gtag === 'function') {
                 window.gtag('event', eventName, payload);
                 trackGoogleAdsConversion(eventName, payload);
             }
@@ -382,6 +382,11 @@
             initTikTok();
             window.dispatchEvent(new CustomEvent('storefront-analytics:ready'));
         };
+
+        if (@json($initializeAnalyticsOnLoad ?? false)) {
+            initAll();
+            return;
+        }
 
         const lazyEvents = ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart', 'wheel'];
         const onFirstInteraction = () => {

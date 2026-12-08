@@ -134,6 +134,28 @@
     display: none;
 }
 
+.product-gallery__video {
+    border-bottom: 1px solid var(--dm-color-border);
+    margin-top: 1rem;
+}
+
+.product-gallery__video summary {
+    color: var(--product-accent);
+    cursor: pointer;
+    font-weight: 500;
+    padding: 0.75rem 0;
+}
+
+.product-gallery__video video {
+    background: var(--product-photo);
+    display: block;
+    height: auto;
+    margin: 0 auto 1rem;
+    max-height: 65dvh;
+    max-width: 100%;
+    width: auto;
+}
+
 .product-gallery-lightbox {
     align-items: center;
     background: rgba(0, 0, 0, 0.78);

@@ -66,6 +66,7 @@
             $managerContactHref = $messengerPhone !== ''
                 ? 'tg://resolve?phone='.$messengerPhone
                 : 'https://www.instagram.com/dommood.store/';
+            $productVideo = config('pajama-media.products.'.($product['sku'] ?? '').'.video');
             $galleryImages = collect($product['images'] ?? [])->filter(fn (array $image): bool => filled($image['url'] ?? null))->values();
 
             if ($galleryImages->isEmpty() && filled($product['image_url'] ?? null)) {
@@ -230,6 +231,18 @@
                                             <button type="button" class="@if ($loop->first) is-active @endif" data-product-dot data-media-index="{{ $loop->index }}" aria-label="Фото {{ $loop->iteration }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}"></button>
                                         @endforeach
                                     </div>
+                                @endif
+
+                                @if ($productVideo)
+                                    <details class="product-gallery__video">
+                                        <summary>Відеоогляд товару</summary>
+                                        <video controls playsinline preload="none" poster="{{ $productVideo['poster'] }}"
+                                            width="{{ $productVideo['width'] }}" height="{{ $productVideo['height'] }}"
+                                            aria-label="Відеоогляд: {{ $product['name'] }}">
+                                            <source src="{{ $productVideo['src'] }}" type="video/mp4">
+                                            <a href="{{ $productVideo['src'] }}">Відкрити відеоогляд</a>
+                                        </video>
+                                    </details>
                                 @endif
                             </section>
 

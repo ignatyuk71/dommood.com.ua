@@ -10,6 +10,7 @@ use App\Http\Controllers\Storefront\CatalogController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\HomeController;
 use App\Http\Controllers\Storefront\PageController;
+use App\Http\Controllers\Storefront\PajamaLandingController;
 use App\Http\Controllers\Storefront\SitemapController;
 use Illuminate\Support\Facades\Route;
 
@@ -67,6 +68,12 @@ Route::delete('/cart/promocode', [CartController::class, 'clearPromocode'])->nam
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/checkout/thank-you/{orderNumber}', [CheckoutController::class, 'thankYou'])->name('checkout.thank-you');
+
+Route::prefix('lp/pizhamy')->name('landing.pajamas')->controller(PajamaLandingController::class)->group(function (): void {
+    Route::get('/', 'show');
+    Route::post('/order', 'store')->middleware('throttle:10,1')->block(10, 10)->name('.order');
+    Route::get('/dyakuyemo/{orderNumber}', 'thanks')->where('orderNumber', 'DM-LP-[A-F0-9]{24}')->name('.thanks');
+});
 
 Route::get('/feeds/google-merchant.xml', [FeedExportController::class, 'googleMerchant'])
     ->name('feeds.google-merchant');

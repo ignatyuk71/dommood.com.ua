@@ -1,0 +1,1147 @@
+{
+  "format_version": 1,
+  "source_host": "dream-v-doma.com.ua",
+  "total_bytes": 28116064,
+  "products": {
+    "75010": {
+      "sku": "75010",
+      "title": "Муслінова піжама з сердечками — сорочка і штани, молочна",
+      "source_url": "https://dream-v-doma.com.ua/zinoci-pizami/muslinova-pizama-z-serdeckami-sorocka-i-stani-molocna",
+      "primary_photo": "75010/photo-01.webp",
+      "photos": [
+        {
+          "gallery_index": 1,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/01-front.webp",
+          "path": "75010/photo-01.webp",
+          "primary": true,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/01-front.webp-180.webp",
+            "path": "75010/photo-01-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3736,
+            "sha256": "b0346233a0f11799754f82bcd68f0f579ec97054388f763b9fcd666ed863631f"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 57762,
+          "sha256": "7b3eb6fea1e2db1d73ebc70be5c2c742671fb002af85f307f0bc8fd44c9a33c6"
+        },
+        {
+          "gallery_index": 2,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/02-back.webp",
+          "path": "75010/photo-02.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/02-back.webp-180.webp",
+            "path": "75010/photo-02-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3224,
+            "sha256": "8ae2f2e2bb2786b8022da94ec5b091c8fb51c5dcce41276707004e27b2b6224b"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 49590,
+          "sha256": "f041e90be2e22e7981da7b65280a6c3e23632f35954759156273cad7dfa0331a"
+        },
+        {
+          "gallery_index": 3,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/03-collar-details.webp",
+          "path": "75010/photo-03.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/03-collar-details.webp-180.webp",
+            "path": "75010/photo-03-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6100,
+            "sha256": "d10d057f38461180aefef34396342e649831a07fb57edf1e935c1e5e522c3e03"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 80858,
+          "sha256": "f28091905ab8740226620112c98af6cd4713a37c77f37dbaff798c0386787c4d"
+        },
+        {
+          "gallery_index": 4,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/04-trousers-details.webp",
+          "path": "75010/photo-04.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/04-trousers-details.webp-180.webp",
+            "path": "75010/photo-04-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 5210,
+            "sha256": "8e04b5fbc629c1117b7bbf1ab0827256fa840355924da553745d60a1deaf81af"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 66344,
+          "sha256": "10dbbf070fe1fcd9acf94456db4676b27f3d9e8f824282080061ec66a71b9f7e"
+        },
+        {
+          "gallery_index": 5,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/05-fabric-and-cuff.webp",
+          "path": "75010/photo-05.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/05-fabric-and-cuff.webp-180.webp",
+            "path": "75010/photo-05-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 5052,
+            "sha256": "74b869fd55dbe63b6978de870ee492ae1d3921ed8d47d1ba34f68f5bb0727bb9"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 67328,
+          "sha256": "f3d50a8d962d3660f3688eb2adbd489c42dc3f892dfc08aa33d647e4f42d8c0b"
+        },
+        {
+          "gallery_index": 6,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/06-seated-with-cup.webp",
+          "path": "75010/photo-06.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/06-seated-with-cup.webp-180.webp",
+            "path": "75010/photo-06-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3248,
+            "sha256": "2578811088360f4f2b05c57e272bb2f5b79a58c0289bb95ce22799f28c578553"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 54034,
+          "sha256": "8882601b5d57ecd01dcaa5ae5aac6904929b54a328140a3bdc6e175422641452"
+        },
+        {
+          "gallery_index": 7,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/07-reading.webp",
+          "path": "75010/photo-07.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/07-reading.webp-180.webp",
+            "path": "75010/photo-07-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4594,
+            "sha256": "8c90fa522605fbf7a45bc561418a99cc2367673fc397e12622c35ca0fd40879a"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 79920,
+          "sha256": "0a74fa7d4f25063cabeb2ae447840761eab2429965481d1a2790682ee55b9325"
+        },
+        {
+          "gallery_index": 8,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/08-floor-seated.webp",
+          "path": "75010/photo-08.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/08-floor-seated.webp-180.webp",
+            "path": "75010/photo-08-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4140,
+            "sha256": "83830a2bf1bfb89f5b7ae40679edc27cbf604e96fb0634951891edf59a074ece"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 63456,
+          "sha256": "8834e58fe241493b72f86fc5033f3b485c07b5424041449c7bee43768def093f"
+        },
+        {
+          "gallery_index": 9,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/09-reclining.webp",
+          "path": "75010/photo-09.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/09-reclining.webp-180.webp",
+            "path": "75010/photo-09-thumb.webp",
+            "width": 180,
+            "height": 120,
+            "bytes": 2430,
+            "sha256": "814e31a3fe417de7735015bc4a1f633fce11efcc6b08922f519fddbd06af31c2"
+          },
+          "width": 1200,
+          "height": 800,
+          "bytes": 63452,
+          "sha256": "f88db318b397c2569e465c6a1f043290c902e8aaf5984387b34b8724678bbbb3"
+        },
+        {
+          "gallery_index": 10,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/10-portrait.webp",
+          "path": "75010/photo-10.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/10-portrait.webp-180.webp",
+            "path": "75010/photo-10-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3324,
+            "sha256": "fa083f6dded4af81f59e878171320e617c4ce1d6d7059f0b7faeebc0468c7d48"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 43516,
+          "sha256": "2c387b250483bae6c9d318871cd7e5a69dfed433214b69e57eae6b50a17ccafd"
+        },
+        {
+          "gallery_index": 11,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/11-behind-sofa.webp",
+          "path": "75010/photo-11.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/106/real-20261115/thumbs/responsive/11-behind-sofa.webp-180.webp",
+            "path": "75010/photo-11-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3456,
+            "sha256": "f3c5c08e746f6edc3034e1f300184ed45038c8156b8c01ec309a92927e427000"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 64240,
+          "sha256": "a5180971d04e30291ff9eb1bdf420628df0c4914880257acc8a617c1ada393ea"
+        }
+      ],
+      "video": {
+        "gallery_index": 0,
+        "poster": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/106/review-20261115/poster.webp",
+          "path": "75010/video-poster.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 121070,
+          "sha256": "eb910cab713cd4e80fca830f2ebe0fba7e52493cdd262dae1eeb6edd3e1662e1"
+        },
+        "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/106/review-20261115/review.mp4",
+        "path": "75010/video.mp4",
+        "thumbnail": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/106/review-20261115/thumb.webp",
+          "path": "75010/video-thumb.webp",
+          "width": 180,
+          "height": 320,
+          "bytes": 8260,
+          "sha256": "ce218fadeaf777e3188f896b4dd8a420e48cd8107bafda59961c6d5e7d49de57"
+        },
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 18.8,
+        "codec": "h264",
+        "bytes": 6100366,
+        "sha256": "18e674e7763aba835de1a863fbd7c3bfbcf8b17bc2b1e661db4cff152ffacd48"
+      },
+      "gallery_order": [
+        {
+          "kind": "video",
+          "path": "75010/video.mp4"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-01.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-02.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-03.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-04.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-05.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-06.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-07.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-08.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-09.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-10.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75010/photo-11.webp"
+        }
+      ],
+      "image_bytes": 690500,
+      "total_bytes": 6964710
+    },
+    "75035": {
+      "sku": "75035",
+      "title": "Бавовняна піжама в клітинку — сорочка і штани, блакитна",
+      "source_url": "https://dream-v-doma.com.ua/zinoci-pizami/bavovniana-pizama-v-klitinku-sorocka-i-stani-blakitna",
+      "primary_photo": "75035/photo-01.webp",
+      "photos": [
+        {
+          "gallery_index": 1,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/01-front.webp",
+          "path": "75035/photo-01.webp",
+          "primary": true,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/01-front.webp-180.webp",
+            "path": "75035/photo-01-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4472,
+            "sha256": "00fca2293aba73d70769cab4529003eb75d7da9b1e4e50ec3813449a769c696b"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 88106,
+          "sha256": "f089390cbc3ab65612a4c7bdf9f553a70a5cf36e4522d4881d1c58d17f4b314c"
+        },
+        {
+          "gallery_index": 2,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/02-back.webp",
+          "path": "75035/photo-02.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/02-back.webp-180.webp",
+            "path": "75035/photo-02-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4112,
+            "sha256": "345e1ecbe6fa9f5aaaf997b20c3334e24eb170149afa61d1b3458075424df822"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 88320,
+          "sha256": "0afd70c1304825f54907e9fa26f58f582239e0c606fac519403d9117cf372ecb"
+        },
+        {
+          "gallery_index": 3,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/03-collar-details.webp",
+          "path": "75035/photo-03.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/03-collar-details.webp-180.webp",
+            "path": "75035/photo-03-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 10324,
+            "sha256": "0fe20a36a9d7bf06cb72944aa0cfa33a53ec647f2bf9db6176f41e524fca43f2"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 131446,
+          "sha256": "b985173872ead70e8a41d3506c59eb3c31c18f4d00de1b62ec5fbdef14e39abc"
+        },
+        {
+          "gallery_index": 4,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/04-trousers-details.webp",
+          "path": "75035/photo-04.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/04-trousers-details.webp-180.webp",
+            "path": "75035/photo-04-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 9218,
+            "sha256": "9a4dc5fb036170d55ee419441f57aa5b46f2121a085ccc6b835c1a483359240e"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 125580,
+          "sha256": "83c9cd535cbd8eef7df31023c427db3802c656dc115fed7e6e48387416586fb1"
+        },
+        {
+          "gallery_index": 5,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/05-cuffs.webp",
+          "path": "75035/photo-05.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/05-cuffs.webp-180.webp",
+            "path": "75035/photo-05-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 11218,
+            "sha256": "f44372528253249a13e7a83daa2167fbeb2ee1cd8c4b4856eb0d0b842b413c67"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 151866,
+          "sha256": "d953a46b48c25b33e7e6ea9dca001b5bb10711fc4758dfdebf72721f612411ef"
+        },
+        {
+          "gallery_index": 6,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/06-seated.webp",
+          "path": "75035/photo-06.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/06-seated.webp-180.webp",
+            "path": "75035/photo-06-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3542,
+            "sha256": "23ec2a93ac93259c124d009d4dd9bb2c247532456facd1da072cee1cb1e468b8"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 71236,
+          "sha256": "6387fd9e2bd84aab02ad02557e39ad2b5da2187f933d1a401d5193a8c2be36c8"
+        },
+        {
+          "gallery_index": 7,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/07-reclining.webp",
+          "path": "75035/photo-07.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/07-reclining.webp-180.webp",
+            "path": "75035/photo-07-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6484,
+            "sha256": "03c56f3dc3c9a283ae5d4231f51f70457456df335a1ca5692cc391a085eb419f"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 113434,
+          "sha256": "46f58cf5b903b8b9b74a761f266e29b7a7fac48de969c8d08efeb18035a0aeab"
+        },
+        {
+          "gallery_index": 8,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/08-back-seated.webp",
+          "path": "75035/photo-08.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/08-back-seated.webp-180.webp",
+            "path": "75035/photo-08-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3112,
+            "sha256": "1baba99868e5c9220a3ce3319af0203fbdf6000af2fbc312a5c5c0bd2c1c3f83"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 70796,
+          "sha256": "b6953de5e0df49d4cf159880d1bb281729e2faaee8afc40ff574965cabdb53b1"
+        },
+        {
+          "gallery_index": 9,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/09-trouser-hems.webp",
+          "path": "75035/photo-09.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/09-trouser-hems.webp-180.webp",
+            "path": "75035/photo-09-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6960,
+            "sha256": "c5fc0a5583e578a7bf7b8a7e5524cfd769d31a08afb7aeb7d2bb39871e724d50"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 101138,
+          "sha256": "0b848100722aa25986982420e2531a4146422cfaaa2c51dfe43e4a6f44e96181"
+        },
+        {
+          "gallery_index": 10,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/10-hanging-set.webp",
+          "path": "75035/photo-10.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/10-hanging-set.webp-180.webp",
+            "path": "75035/photo-10-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 5686,
+            "sha256": "131bbae23c0813350d0723094f684cea8aa9e3214db6362ea59c6f537352eb60"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 95402,
+          "sha256": "6941ef31bd7552f23aced84766047dccda117b8ccb95b92fe8f91872dc03ccd3"
+        },
+        {
+          "gallery_index": 11,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/11-fabric-details.webp",
+          "path": "75035/photo-11.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/108/real-20261115/thumbs/responsive/11-fabric-details.webp-180.webp",
+            "path": "75035/photo-11-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 7772,
+            "sha256": "5c3326786f8b84143974670632b4fbc191ce9de61e78c3c40e39adbc35b56b06"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 101126,
+          "sha256": "2146e0c2e5091ce3eb92707784625925deb4c4767538ade877afe4db8c971d62"
+        }
+      ],
+      "video": {
+        "gallery_index": 0,
+        "poster": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/108/review-20261115/poster.webp",
+          "path": "75035/video-poster.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 79402,
+          "sha256": "9fe203625acead0f038ae95c84f3def3874112589de83f80127de1053a3ba0d3"
+        },
+        "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/108/review-20261115/review.mp4",
+        "path": "75035/video.mp4",
+        "thumbnail": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/108/review-20261115/thumb.webp",
+          "path": "75035/video-thumb.webp",
+          "width": 180,
+          "height": 320,
+          "bytes": 7308,
+          "sha256": "88e483b7f9a88f92c98faa748bb051afbc1181262ececd836d322f70e9bbf522"
+        },
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 18.4,
+        "codec": "h264",
+        "bytes": 5998657,
+        "sha256": "bddaa1b196bc1a8b22ec425d3296f145620c405daebda167025f4d2253112c88"
+      },
+      "gallery_order": [
+        {
+          "kind": "video",
+          "path": "75035/video.mp4"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-01.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-02.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-03.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-04.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-05.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-06.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-07.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-08.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-09.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-10.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75035/photo-11.webp"
+        }
+      ],
+      "image_bytes": 1138450,
+      "total_bytes": 7296717
+    },
+    "75036": {
+      "sku": "75036",
+      "title": "Фланелева піжама в рожеву клітинку — сорочка і штани з червоним кантом",
+      "source_url": "https://dream-v-doma.com.ua/zinoci-pizami/flaneleva-pizama-v-rozevu-klitinku-sorocka-i-stani-z-cervonim-kantom",
+      "primary_photo": "75036/photo-01.webp",
+      "photos": [
+        {
+          "gallery_index": 1,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/01-front.webp",
+          "path": "75036/photo-01.webp",
+          "primary": true,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/01-front.webp-180.webp",
+            "path": "75036/photo-01-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3916,
+            "sha256": "dfacb123b05f47a09546f1d6934c6775d2c69fad4165d9090c418c956a7a39da"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 81060,
+          "sha256": "a16765a906e9343c2f07a20be83812067b2348dcd92e8c063c730ed8884d5b66"
+        },
+        {
+          "gallery_index": 2,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/02-side.webp",
+          "path": "75036/photo-02.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/02-side.webp-180.webp",
+            "path": "75036/photo-02-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3184,
+            "sha256": "bbd49cdbe8d87240bbbd249436724c3d7606466031f351502bb94d7347860db7"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 69378,
+          "sha256": "130a316fad04fbcce8c45cc97c1d7cdc44bc1e86c0235818a31c178ebe161b48"
+        },
+        {
+          "gallery_index": 3,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/03-back.webp",
+          "path": "75036/photo-03.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/03-back.webp-180.webp",
+            "path": "75036/photo-03-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4576,
+            "sha256": "3386a4ea9e765afe983b8fb47d39de9f929453f57130128a937dd256e2fbb181"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 78186,
+          "sha256": "86ece7f3c49c8efc05ee21e4b3eaaa34366947a27f9b6f7cd99b3973837ea96a"
+        },
+        {
+          "gallery_index": 4,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/04-shirt-details.webp",
+          "path": "75036/photo-04.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/04-shirt-details.webp-180.webp",
+            "path": "75036/photo-04-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6258,
+            "sha256": "13d57a95dd5b35dacb5d4c8e61a362f7fb8ab1a1d75bbfb9d652e9865e365e29"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 108586,
+          "sha256": "6319fd8342c724f63f47fbc1c8a5dad8022eb719f8b26749e9a66b466863c968"
+        },
+        {
+          "gallery_index": 5,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/05-trousers-details.webp",
+          "path": "75036/photo-05.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/05-trousers-details.webp-180.webp",
+            "path": "75036/photo-05-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 5228,
+            "sha256": "a6b6d2d280ec95ffd39a313dd151f24c9e0c5a5e88c411cd62c361da6c712e49"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 77344,
+          "sha256": "ff6a07907007061ba9f91b5fa98bf81ea597f234cdab1b2935e8915430648eba"
+        },
+        {
+          "gallery_index": 6,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/06-seated.webp",
+          "path": "75036/photo-06.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/06-seated.webp-180.webp",
+            "path": "75036/photo-06-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4904,
+            "sha256": "93eaed759257e906a5e3e6232c6bc4b7565ce83c4877252d0705cee20ed85271"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 86244,
+          "sha256": "047110290e946fe68018e945d6963f552b4ad3a6b35b2a5f41f2c357c05afc4f"
+        },
+        {
+          "gallery_index": 7,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/07-reading.webp",
+          "path": "75036/photo-07.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/07-reading.webp-180.webp",
+            "path": "75036/photo-07-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 5304,
+            "sha256": "bb91f07ef2895b149971ecaa874bbff014d12702228a1a8038dc31b2399b0241"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 100884,
+          "sha256": "4696876916a2049975505851abe42360182f2bcb128d3070b4cc4d81e5a074d8"
+        },
+        {
+          "gallery_index": 8,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/08-lounging.webp",
+          "path": "75036/photo-08.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/08-lounging.webp-180.webp",
+            "path": "75036/photo-08-thumb.webp",
+            "width": 180,
+            "height": 120,
+            "bytes": 1852,
+            "sha256": "8dc9382ed64a88f9ecfc7dc0543dbef277e2090e3dacc989e7b0816173a7b93a"
+          },
+          "width": 1200,
+          "height": 800,
+          "bytes": 55552,
+          "sha256": "ebc93232922e8b163f7e2d7a98fae352b6dbca6e081756f2f7ad1741714bf91a"
+        },
+        {
+          "gallery_index": 9,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/09-relaxing.webp",
+          "path": "75036/photo-09.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/09-relaxing.webp-180.webp",
+            "path": "75036/photo-09-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4366,
+            "sha256": "70f375e5d71c3688139214bb95cd3cfd72ec107563d0d2bce93a5ba951d4a56d"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 86716,
+          "sha256": "5f0ce7187f3b765eb07bbbe8c3e1dde4b90d966e9ffb9426e8aa6f7e6b61b115"
+        },
+        {
+          "gallery_index": 10,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/10-soft-flannel.webp",
+          "path": "75036/photo-10.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/10-soft-flannel.webp-180.webp",
+            "path": "75036/photo-10-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6054,
+            "sha256": "9dd17e20b77618be10ed5b457653d44284b1ffa29eb7bf9439b1ea7b79707735"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 93310,
+          "sha256": "35a511794a8ebdb30c3751ce6aee1a4d547b26a8f40cf5543867b38a2e261077"
+        },
+        {
+          "gallery_index": 11,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/11-cuffs.webp",
+          "path": "75036/photo-11.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/124/real-20261115/thumbs/responsive/11-cuffs.webp-180.webp",
+            "path": "75036/photo-11-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6476,
+            "sha256": "366cd125ac2a7e1927c2f4b1a07bfd67c2d38b68e412bbd96660143dc8910e7a"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 87858,
+          "sha256": "3862ecfd59a17536ca2604468bd03783415bc07268d8d90e1f5eeebdf7a80007"
+        }
+      ],
+      "video": {
+        "gallery_index": 0,
+        "poster": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/124/review-20261115/poster.webp",
+          "path": "75036/video-poster.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 77202,
+          "sha256": "2f264315027ae446362912aaad564544b2c02460f884f620e15655f572399d51"
+        },
+        "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/124/review-20261115/review.mp4",
+        "path": "75036/video.mp4",
+        "thumbnail": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/124/review-20261115/thumb.webp",
+          "path": "75036/video-thumb.webp",
+          "width": 180,
+          "height": 320,
+          "bytes": 5732,
+          "sha256": "846ffa1e08a571718c157a1faf3a99eb7ed2a23988b525cd4d1a2ba491a24c47"
+        },
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 18.1,
+        "codec": "h264",
+        "bytes": 5892693,
+        "sha256": "51fe97984b63b1adaac7f65a6a994e56676b97d0782072e52545b48eaa5a84bb"
+      },
+      "gallery_order": [
+        {
+          "kind": "video",
+          "path": "75036/video.mp4"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-01.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-02.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-03.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-04.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-05.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-06.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-07.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-08.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-09.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-10.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75036/photo-11.webp"
+        }
+      ],
+      "image_bytes": 925118,
+      "total_bytes": 6952863
+    },
+    "75037": {
+      "sku": "75037",
+      "title": "Жіноча піжама в клітинку — сорочка і штани, рожева",
+      "source_url": "https://dream-v-doma.com.ua/zinoci-pizami/flaneleva-pizama-v-klitinku-sorocka-i-stani-rozeva",
+      "primary_photo": "75037/photo-01.webp",
+      "photos": [
+        {
+          "gallery_index": 1,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/01-front.webp",
+          "path": "75037/photo-01.webp",
+          "primary": true,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/01-front.webp-180.webp",
+            "path": "75037/photo-01-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3680,
+            "sha256": "4f3dbfb9ada2c96926764d85419e461db3992c7c42ffea4828f45421ee7a47e4"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 59350,
+          "sha256": "2d6b83c943487a0b760b7d1fb7ba5c6cf9a6735d94563bf9e780a0336511f2a4"
+        },
+        {
+          "gallery_index": 2,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/02-back.webp",
+          "path": "75037/photo-02.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/02-back.webp-180.webp",
+            "path": "75037/photo-02-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3464,
+            "sha256": "5abc377b01d23f867fe6a47b302848923ef2df65ff29ccd20c0172a4e2afecae"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 67932,
+          "sha256": "4cd906972c627b4c3995ea691f5a4783adf35b8b9ef997971ed68c748bed1047"
+        },
+        {
+          "gallery_index": 3,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/03-shirt-details.webp",
+          "path": "75037/photo-03.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/03-shirt-details.webp-180.webp",
+            "path": "75037/photo-03-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 3812,
+            "sha256": "d7d30bb802c7b0227af38e08c21cd739e4ab3b8c560c37153792c3ec4230ba33"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 62598,
+          "sha256": "8090d3a47279d262b2c2efcf2ee27bb2f1c73dc037021707997584d37f3987f7"
+        },
+        {
+          "gallery_index": 4,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/04-trousers-details.webp",
+          "path": "75037/photo-04.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/04-trousers-details.webp-180.webp",
+            "path": "75037/photo-04-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6912,
+            "sha256": "ae60ec64d4f43c6c77d7add2ae5403162172745f5ef3339b3caeeb3f16a6bd67"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 117646,
+          "sha256": "d76842557d4b12e891e89b8cc2224ca45f2299e48fec7696ba01b2d70eb765bd"
+        },
+        {
+          "gallery_index": 5,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/05-fabric-details.webp",
+          "path": "75037/photo-05.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/05-fabric-details.webp-180.webp",
+            "path": "75037/photo-05-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 9064,
+            "sha256": "3d9e00cfe4dc1059736c8c79f866eb12a40d963ec9eb3f4384b655486f333e74"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 157794,
+          "sha256": "259d989be78eb13c7a4eef036a667e6997c01c289d0f7754f32db0216ca11cee"
+        },
+        {
+          "gallery_index": 6,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/06-reading.webp",
+          "path": "75037/photo-06.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/06-reading.webp-180.webp",
+            "path": "75037/photo-06-thumb.webp",
+            "width": 180,
+            "height": 120,
+            "bytes": 2168,
+            "sha256": "d73c3e7b31af9b6baf60f6e5eef0f5535c8acb7d053b1bec14937d1d7b231c70"
+          },
+          "width": 1200,
+          "height": 800,
+          "bytes": 52056,
+          "sha256": "a9c5e9fd011ebbcf59c93bc2fcfa2b98f3eef78a1db71ebcc0e4c1489520ebf4"
+        },
+        {
+          "gallery_index": 7,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/07-kneeling.webp",
+          "path": "75037/photo-07.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/07-kneeling.webp-180.webp",
+            "path": "75037/photo-07-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4512,
+            "sha256": "a0f878656c001a4f08833bd563dad95baa62ff593d35bb957d64f1b95d63cf40"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 68906,
+          "sha256": "36092600247bb900c907eec3b81373c51df6e6b58e6068a9d26a530619e4052d"
+        },
+        {
+          "gallery_index": 8,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/08-curled-sofa.webp",
+          "path": "75037/photo-08.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/08-curled-sofa.webp-180.webp",
+            "path": "75037/photo-08-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4376,
+            "sha256": "8a42a783cd7923851d517c478e030261b0b9ff4b0f3b84d20bece62563914052"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 76604,
+          "sha256": "559da4ace426e49f065c87c04668668a8e11b145ef784f174cfa3faba29c11d8"
+        },
+        {
+          "gallery_index": 9,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/09-trouser-hems.webp",
+          "path": "75037/photo-09.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/09-trouser-hems.webp-180.webp",
+            "path": "75037/photo-09-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 6146,
+            "sha256": "8af419d560846aedd4246adf15a78097c124ebf75579f6b480835499e48a6a40"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 82428,
+          "sha256": "b59263718da133d6bb3c9f7a74edf99308179ee9ba5012359c5c12190cca1356"
+        },
+        {
+          "gallery_index": 10,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/10-stretching-back.webp",
+          "path": "75037/photo-10.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/10-stretching-back.webp-180.webp",
+            "path": "75037/photo-10-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 5240,
+            "sha256": "0b89004cfacc7ae1297b1771e23854b8b3723c03f8485d56875dd52f8c810639"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 86248,
+          "sha256": "f101c9a7874c3449cd00c3b3b57c36b8b30c03fe04e3df095f42b00001e2aa27"
+        },
+        {
+          "gallery_index": 11,
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/11-pillow-play.webp",
+          "path": "75037/photo-11.webp",
+          "primary": false,
+          "thumbnail": {
+            "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/gallery/109/real-20261115/thumbs/responsive/11-pillow-play.webp-180.webp",
+            "path": "75037/photo-11-thumb.webp",
+            "width": 180,
+            "height": 270,
+            "bytes": 4668,
+            "sha256": "4fc1a86ebf30f27532596674501b241a9ba9da0b3d4452fc36e42587bb69fc90"
+          },
+          "width": 960,
+          "height": 1440,
+          "bytes": 77110,
+          "sha256": "335acde4bcaaf13ac2a4c7e042ab8c841a5b8eb256ed52efcba8917f588afa42"
+        }
+      ],
+      "video": {
+        "gallery_index": 0,
+        "poster": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/109/review-20261115/poster.webp",
+          "path": "75037/video-poster.webp",
+          "width": 720,
+          "height": 1280,
+          "bytes": 70480,
+          "sha256": "89073d6cd030a9b95cf50cb25118f01f26b484803d9fc6fac8665405f4d844d7"
+        },
+        "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/109/review-20261115/review.mp4",
+        "path": "75037/video.mp4",
+        "thumbnail": {
+          "source_url": "https://dream-v-doma.com.ua/storage/uploads/products/videos/109/review-20261115/thumb.webp",
+          "path": "75037/video-thumb.webp",
+          "width": 180,
+          "height": 320,
+          "bytes": 5308,
+          "sha256": "45d133439e4a52933c26db07be92921393a1b62f9b4f1a025fb86eea0bb31b53"
+        },
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 18.0,
+        "codec": "h264",
+        "bytes": 5863272,
+        "sha256": "59629be790f6cd6e28258d20b929a247f806ca13a0adff2045de86e86d6561a3"
+      },
+      "gallery_order": [
+        {
+          "kind": "video",
+          "path": "75037/video.mp4"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-01.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-02.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-03.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-04.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-05.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-06.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-07.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-08.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-09.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-10.webp"
+        },
+        {
+          "kind": "photo",
+          "path": "75037/photo-11.webp"
+        }
+      ],
+      "image_bytes": 908672,
+      "total_bytes": 6901774
+    }
+  }
+}

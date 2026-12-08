@@ -211,6 +211,8 @@ class CheckoutController extends Controller
             ->where('order_number', $orderNumber)
             ->firstOrFail();
 
+        abort_if(data_get($order->attribution, 'landing_page') === 'pajamas', 404);
+
         $liqPayPayload = null;
 
         if ($order->payment_provider === 'liqpay') {

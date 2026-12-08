@@ -13,6 +13,8 @@ export default defineConfig({
                 'resources/css/storefront-page.css',
                 'resources/css/storefront-checkout.css',
                 'resources/css/storefront-product.css',
+                'resources/css/landing-pajamas.css',
+                'resources/js/landing-pajamas.js',
                 'resources/js/storefront-product.js',
             ],
             refresh: true,
