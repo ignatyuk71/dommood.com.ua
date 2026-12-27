@@ -47,7 +47,7 @@
             };
 
             $variants = collect($product['variants'] ?? []);
-            $initialVariant = $selectedVariant ?? ($variants->first(fn (array $variant): bool => (bool) ($variant['is_available'] ?? false)) ?: $variants->first());
+            $initialVariant = $initialVariant ?? $selectedVariant ?? ($variants->first(fn (array $variant): bool => (bool) ($variant['is_available'] ?? false)) ?: $variants->first());
             $initialVariantAvailable = $initialVariant ? (bool) ($initialVariant['is_available'] ?? false) : (($product['stock_status'] ?? 'in_stock') !== \App\Models\Product::STOCK_OUT_OF_STOCK);
             $initialColorKey = $initialVariant ? mb_strtolower(($initialVariant['color_name'] ?? '').'|'.($initialVariant['color_hex'] ?? '')) : '';
             $initialSizeKey = $initialVariant ? mb_strtolower((string) ($initialVariant['size'] ?? '')) : '';

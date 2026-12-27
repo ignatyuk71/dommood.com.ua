@@ -239,17 +239,24 @@ class CatalogController extends Controller
 
         $serializedProduct = $this->serializeProduct($product);
         $serializedProduct['color_options'] = $this->colorOptions($product, $category);
+        $variants = collect($serializedProduct['variants']);
         $requestedSku = $request->query('variant');
         $selectedVariant = is_string($requestedSku) && $requestedSku !== ''
-            ? collect($serializedProduct['variants'])->first(fn (array $variant): bool => (string) $variant['sku'] === $requestedSku)
+            ? $variants->first(fn (array $variant): bool => (string) $variant['sku'] === $requestedSku)
             : null;
+        $initialVariant = $selectedVariant ?? ($variants->first(fn (array $variant): bool => (bool) ($variant['is_available'] ?? false)) ?: $variants->first());
 
         $seo = $this->seo->metaForProduct($product);
         $canonicalUrl = $seo['canonical_url'] ?? url('/catalog/'.$category->slug.'/'.$product->slug);
+        $viewItemProduct = $serializedProduct;
+        if ($initialVariant) {
+            $viewItemProduct['sku'] = $initialVariant['sku'] ?: $serializedProduct['sku'];
+            $viewItemProduct['price_cents'] = $initialVariant['price_cents'];
+        }
         $viewItemPayload = [
             'currency' => $serializedProduct['currency'] ?? 'UAH',
-            'value' => round(((int) ($serializedProduct['price_cents'] ?? 0)) / 100, 2),
-            'items' => [EcommerceAnalytics::productCard($serializedProduct)],
+            'value' => round(((int) ($viewItemProduct['price_cents'] ?? 0)) / 100, 2),
+            'items' => [EcommerceAnalytics::productCard($viewItemProduct)],
             'product_id' => $serializedProduct['id'] ?? null,
         ];
         $viewItemEventId = $this->marketingEvents->trackViewItem($request, $viewItemPayload, (int) $product->id);
@@ -266,6 +273,7 @@ class CatalogController extends Controller
             'category' => $category,
             'product' => $serializedProduct,
             'selectedVariant' => $selectedVariant,
+            'initialVariant' => $initialVariant,
             'viewItemEventId' => $viewItemEventId,
             'faqItems' => $this->productFaq($serializedProduct, $category->name),
             'relatedProducts' => $this->relatedProductCards($product, $category),

@@ -220,6 +220,85 @@ class MarketingAttributionTrackingTest extends TestCase
             ->assertSee("window.StorefrontAnalytics?.pushEcommerce?.('purchase'", false);
     }
 
+    public function test_meta_view_content_matches_selected_variant_and_browser_event_id(): void
+    {
+        Http::preventStrayRequests();
+        Http::fake(['https://graph.facebook.com/*' => Http::response(['events_received' => 1])]);
+        $this->enablePixelProvider('meta');
+        $product = $this->makeProduct();
+        $product->update(['sku' => 'DM-75010', 'price_cents' => 135000]);
+        $small = $product->variants()->create(['sku' => 'DM-75010-S', 'size' => 'S', 'price_cents' => 135000, 'stock_quantity' => 3, 'is_active' => true, 'sort_order' => 1]);
+        $large = $product->variants()->create(['sku' => 'DM-75010-XL', 'size' => 'XL', 'price_cents' => 145000, 'stock_quantity' => 3, 'is_active' => true, 'sort_order' => 2]);
+        $unavailable = $product->variants()->create(['sku' => 'DM-75010-M', 'size' => 'M', 'price_cents' => 139000, 'stock_quantity' => 0, 'is_active' => true, 'sort_order' => 0]);
+        $path = '/catalog/domashni-kaptsi/domashni-kaptsi-welcome-home';
+        $this->get($path)->assertOk();
+        Http::assertNothingSent();
+
+        foreach ([['DM-75010-S', $small], ['DM-75010-XL', $large], ['DM-75010-M', $unavailable], ['', $small], ['unknown', $small]] as [$requested, $expected]) {
+            $query = http_build_query(['variant' => $requested, 'utm_source' => 'facebook', 'utm_medium' => 'social']);
+            $response = $this->get($path.'?'.$query)->assertOk();
+            preg_match('/<script type="application\/json" data-product-json>\s*(.*?)\s*<\/script>/s', $response->getContent(), $matches);
+            $browser = json_decode($matches[1], true, flags: JSON_THROW_ON_ERROR);
+            $this->assertEquals($expected->id, $browser['initial_variant_id']);
+            $variant = collect($browser['variants'])->firstWhere('id', $browser['initial_variant_id']);
+            $this->assertSame($expected->sku, $variant['sku']);
+            $this->assertEquals($expected->price_cents, $variant['price_cents']);
+            $event = \App\Models\MarketingEventOutbox::query()->where('provider', 'meta')->where('event_name', 'ViewContent')->where('event_id', $browser['view_item_event_id'])->firstOrFail();
+            $this->assertSame('sent', $event->status);
+            $custom = data_get($event->payload, 'event.custom_data');
+            $this->assertSame([$variant['sku']], $custom['content_ids'], $requested);
+            $this->assertSame($variant['sku'], $custom['contents'][0]['id']);
+            $this->assertSame('product', $custom['content_type']);
+            $this->assertSame('UAH', $custom['currency']);
+            $this->assertEquals($variant['price_cents'] / 100, $custom['value']);
+            $this->assertEquals($variant['price_cents'] / 100, $custom['contents'][0]['item_price']);
+            Http::assertSent(fn ($request): bool => data_get($request->data(), 'data.0.event_id') === $browser['view_item_event_id']
+                && data_get($request->data(), 'data.0.custom_data.content_ids') === [$variant['sku']]);
+        }
+        Http::assertSentCount(5);
+    }
+
+    public function test_meta_cart_checkout_and_purchase_keep_the_variant_sku(): void
+    {
+        Http::preventStrayRequests();
+        Http::fake(['https://graph.facebook.com/*' => Http::response(['events_received' => 1])]);
+        $this->enablePixelProvider('meta');
+        $product = $this->makeProduct();
+        $product->update(['sku' => 'DM-75010', 'price_cents' => 135000]);
+        $variant = $product->variants()->create(['sku' => 'DM-75010-XL', 'size' => 'XL', 'price_cents' => 145000, 'stock_quantity' => 3, 'is_active' => true]);
+        $response = $this->postJson(route('cart.items.store').'?utm_source=facebook&utm_medium=social', [
+            'product_id' => $product->id, 'product_variant_id' => $variant->id, 'quantity' => 1,
+        ])->assertOk();
+        $this->assertSame($variant->sku, $response->json('analytics_event.ecommerce.items.0.item_id'));
+        $this->assertEquals(1450, $response->json('analytics_event.ecommerce.value'));
+        $cartEventId = $response->json('analytics_event.ecommerce.event_id');
+        $checkout = $this->get(route('checkout.index'))->assertOk();
+        $checkoutEventId = $checkout->viewData('beginCheckoutEventId');
+        $this->post(route('checkout.store'), [
+            'customer_first_name' => 'QA', 'customer_last_name' => 'Test',
+            'customer_phone' => '+380930000001', 'customer_email' => 'qa@example.invalid',
+            'delivery_method' => 'nova_poshta_branch', 'delivery_city' => 'Київ', 'delivery_branch' => 'Відділення 12',
+            'payment_method' => 'cod', 'terms_accepted' => '1',
+        ])->assertRedirect();
+        $order = Order::query()->firstOrFail();
+        $this->assertSame($variant->sku, $order->items()->firstOrFail()->sku);
+        $this->assertSame('unpaid', $order->payment_status);
+        $purchase = \App\Support\Storefront\EcommerceAnalytics::purchase($order);
+        $this->assertSame($variant->sku, $purchase['items'][0]['item_id']);
+        $this->assertEquals(1450, $purchase['value']);
+
+        foreach (['AddToCart' => $cartEventId, 'InitiateCheckout' => $checkoutEventId, 'Purchase' => $purchase['event_id']] as $name => $id) {
+            $event = \App\Models\MarketingEventOutbox::query()->where('provider', 'meta')->where('event_name', $name)->where('event_id', $id)->firstOrFail();
+            $this->assertSame('sent', $event->status);
+            $custom = data_get($event->payload, 'event.custom_data');
+            $this->assertSame([$variant->sku], $custom['content_ids']);
+            $this->assertSame($variant->sku, $custom['contents'][0]['id']);
+            $this->assertEquals(1450, $custom['value']);
+            $this->assertEquals(1450, $custom['contents'][0]['item_price']);
+        }
+        Http::assertSentCount(3);
+    }
+
     private function enablePixelProvider(string $provider): void
     {
         $integration = MarketingIntegration::query()->create([
