@@ -496,6 +496,34 @@ class CatalogPageTest extends TestCase
             ->assertSee('data-product-add-label>У кошик', false);
     }
 
+    public function test_feed_variant_url_renders_exact_available_or_unavailable_offer(): void
+    {
+        $category = Category::query()->create(['name' => 'Жіночі піжами', 'slug' => 'test-pajamas', 'is_active' => true]);
+        $product = Product::query()->create([
+            'primary_category_id' => $category->id,
+            'name' => 'Піжама з розмірами', 'slug' => 'pizhama-z-rozmiramy', 'sku' => 'DM-1016',
+            'status' => Product::STATUS_ACTIVE, 'price_cents' => 116000, 'currency' => 'UAH',
+            'stock_status' => Product::STOCK_IN_STOCK, 'published_at' => now()->subMinute(),
+        ]);
+        $available = $product->variants()->create(['sku' => 'DM-1016-S', 'size' => 'S', 'price_cents' => 116000, 'stock_quantity' => 3, 'is_active' => true, 'sort_order' => 1]);
+        $unavailable = $product->variants()->create(['sku' => 'DM-1016-M', 'size' => 'M', 'price_cents' => 129000, 'stock_quantity' => 0, 'is_active' => true, 'sort_order' => 2]);
+        $path = '/catalog/test-pajamas/pizhama-z-rozmiramy';
+
+        $this->get($path.'?variant=DM-1016-M')
+            ->assertOk()->assertViewHas('selectedVariant', fn ($variant) => $variant['sku'] === 'DM-1016-M')
+            ->assertSee('name="product_variant_id" value="'.$unavailable->id.'"', false)
+            ->assertSee('data-product-sku>DM-1016-M', false)
+            ->assertSee('data-product-add-label>Немає в наявності', false)
+            ->assertViewHas('schemas', fn ($schemas) => $schemas[1]['sku'] === 'DM-1016-M'
+                && $schemas[1]['offers']['price'] === '1290.00'
+                && $schemas[1]['offers']['availability'] === 'https://schema.org/OutOfStock');
+        $this->get($path.'?variant=DM-1016-S')->assertOk()
+            ->assertSee('name="product_variant_id" value="'.$available->id.'"', false)
+            ->assertViewHas('schemas', fn ($schemas) => $schemas[1]['offers']['availability'] === 'https://schema.org/InStock');
+        $this->get($path.'?variant=unknown')->assertOk()
+            ->assertSee('name="product_variant_id" value="'.$available->id.'"', false);
+    }
+
     public function test_customer_can_submit_product_review_for_moderation(): void
     {
         $category = Category::query()->create([

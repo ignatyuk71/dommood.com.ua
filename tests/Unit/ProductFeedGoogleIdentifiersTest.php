@@ -3,6 +3,9 @@
 namespace Tests\Unit;
 
 use App\Models\Category;
+use App\Models\AttributeValue;
+use App\Models\ProductAttribute;
+use App\Models\ProductColorGroup;
 use App\Models\Product;
 use App\Models\ProductFeedConfig;
 use App\Models\ProductImage;
@@ -33,6 +36,66 @@ class ProductFeedGoogleIdentifiersTest extends TestCase
         $this->assertNull($item['gtin']);
         $this->assertSame('DM-001-36', $item['mpn']);
         $this->assertNull($item['identifier_exists']);
+    }
+
+    public function test_feed_uses_product_color_instead_of_legacy_variant_label_and_family_name(): void
+    {
+        $product = $this->makeProduct(variants: [$this->makeVariant('DM-001-36', 'Чорний')]);
+        $product->setRelation('colorGroup', new ProductColorGroup(['name' => 'Домашні капці Halluci']));
+        $product->setRelation('attributeValues', collect([$this->colorAttribute('Червоний')]));
+
+        $item = (new ProductFeedService)->buildFeedItems($product, ProductFeedService::CHANNEL_GOOGLE)[0];
+
+        $this->assertSame('Червоний', $item['color']);
+        $this->assertStringNotContainsString('Чорний', $item['title']);
+        $this->assertStringNotContainsString('Halluci', $item['title']);
+        $this->assertStringEndsWith('?variant=DM-001-36', $item['link']);
+        $this->assertSame('DM-001-36', $item['id']);
+        $this->assertSame('in_stock', $item['availability']);
+    }
+
+    public function test_explicit_variant_colors_and_product_color_group_behave_correctly(): void
+    {
+        $red = $this->makeVariant('DM-RED-36', 'Червоний');
+        $white = $this->makeVariant('DM-WHITE-36', 'Білий');
+        $product = $this->makeProduct(variants: [$red, $white]);
+        $product->setRelation('attributeValues', collect([$this->colorAttribute('Червоний')]));
+        $items = (new ProductFeedService)->buildFeedItems($product, ProductFeedService::CHANNEL_GOOGLE);
+        $this->assertSame(['Червоний', 'Білий'], array_column($items, 'color'));
+        $this->assertNotSame($items[0]['link'], $items[1]['link']);
+
+        $product = $this->makeProduct(variants: [$this->makeVariant('DM-001-36', null)]);
+        $product->setRelation('colorGroup', new ProductColorGroup(['name' => 'Домашні капці Halluci']));
+        $item = (new ProductFeedService)->buildFeedItems($product, ProductFeedService::CHANNEL_GOOGLE)[0];
+        $this->assertSame('', $item['color']);
+        $this->assertStringNotContainsString('Halluci', $item['title']);
+    }
+
+    public function test_feed_color_exception_only_applies_to_verified_catalog_label(): void
+    {
+        $product = $this->makeProduct(['sku' => '2012'], variants: [$this->makeVariant('2012-36-37', null)]);
+        $product->setRelation('attributeValues', collect([$this->colorAttribute('Чорний')]));
+        $service = new ProductFeedService;
+        $this->assertSame('Червоний', $service->buildFeedItems($product, ProductFeedService::CHANNEL_GOOGLE)[0]['color']);
+        $product->setRelation('attributeValues', collect([$this->colorAttribute('Бордовий')]));
+        $this->assertSame('Бордовий', $service->buildFeedItems($product, ProductFeedService::CHANNEL_GOOGLE)[0]['color']);
+    }
+
+    private function colorAttribute(string $color): AttributeValue
+    {
+        $value = new AttributeValue(['value' => $color]);
+        $value->setRelation('attribute', new ProductAttribute(['name' => 'Колір', 'type' => ProductAttribute::TYPE_COLOR]));
+
+        return $value;
+    }
+
+    private function makeVariant(string $sku, ?string $color): ProductVariant
+    {
+        $variant = new ProductVariant(['sku' => $sku, 'color_name' => $color, 'size' => '36-37', 'stock_quantity' => 3, 'is_active' => true]);
+        $variant->id = 501;
+        $variant->setRelation('images', collect());
+
+        return $variant;
     }
 
     public function test_product_without_gtin_and_mpn_marks_identifier_exists_as_no(): void
@@ -123,6 +186,16 @@ class ProductFeedGoogleIdentifiersTest extends TestCase
         $item = $service->buildFeedItems($product, ProductFeedService::CHANNEL_GOOGLE)[0];
 
         $this->assertSame('2580', $item['google_product_category']);
+    }
+
+    public function test_google_feed_caps_additional_images_without_altering_primary_image(): void
+    {
+        $images = array_map(fn ($n) => 'https://example.com/image-'.$n.'.jpg', range(1, 12));
+        $xml = view('feeds.google_merchant', ['items' => collect([$this->feedItem(['additional_image_links' => $images])])])->render();
+
+        $this->assertSame(10, substr_count($xml, '<g:additional_image_link>'));
+        $this->assertStringContainsString('<g:image_link>https://example.com/product.jpg</g:image_link>', $xml);
+        $this->assertStringNotContainsString('https://example.com/image-11.jpg', $xml);
     }
 
     public function test_google_merchant_view_renders_identifier_tags(): void

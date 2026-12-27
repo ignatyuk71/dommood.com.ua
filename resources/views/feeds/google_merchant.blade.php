@@ -11,7 +11,7 @@
             <description>{{ $item['description'] }}</description>
             <link>{{ $item['link'] }}</link>
             <g:image_link>{{ $item['image_link'] }}</g:image_link>
-@foreach($item['additional_image_links'] as $imageLink)
+@foreach(array_slice($item['additional_image_links'], 0, 10) as $imageLink)
             <g:additional_image_link>{{ $imageLink }}</g:additional_image_link>
 @endforeach
             <g:availability>{{ $item['availability'] }}</g:availability>

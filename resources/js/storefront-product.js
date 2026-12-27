@@ -27,7 +27,7 @@
     const firstAvailableVariant = variants.find((variant) => variant.is_available !== false);
     const RECENTLY_VIEWED_KEY = 'dommood_recently_viewed_products';
     const RECENTLY_VIEWED_LIMIT = 12;
-    let selectedVariantId = Number(variantField?.value || firstAvailableVariant?.id || variants[0]?.id || 0);
+    let selectedVariantId = Number(variantField?.value || product.initial_variant_id || firstAvailableVariant?.id || variants[0]?.id || 0);
 
     const money = (amount, nextCurrency = currency) => {
         const value = new Intl.NumberFormat('uk-UA', {

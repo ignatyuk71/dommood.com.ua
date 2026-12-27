@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\AttributeValue;
 use App\Models\Product;
+use App\Models\ProductAttribute;
 use App\Models\ProductFeedConfig;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
@@ -114,6 +116,8 @@ class ProductFeedService
                 'primaryCategory:id,name,slug',
                 'categories:id,name,slug',
                 'colorGroup:id,name',
+                'attributeValues.attribute:id,name,slug,type',
+                'variants.attributeValues.attribute:id,name,slug,type',
                 'images' => fn ($query) => $query->orderByDesc('is_main')->orderBy('sort_order')->orderBy('id'),
                 'variants.images' => fn ($query) => $query->orderByDesc('is_main')->orderBy('sort_order')->orderBy('id'),
                 'feedConfigs',
@@ -136,6 +140,8 @@ class ProductFeedService
         $product->loadMissing([
             'primaryCategory:id,name,slug',
             'categories:id,name,slug',
+            'attributeValues.attribute:id,name,slug,type',
+            'variants.attributeValues.attribute:id,name,slug,type',
             'images' => fn ($query) => $query->orderByDesc('is_main')->orderBy('sort_order')->orderBy('id'),
             'variants.images' => fn ($query) => $query->orderByDesc('is_main')->orderBy('sort_order')->orderBy('id'),
             'feedConfigs',
@@ -192,6 +198,10 @@ class ProductFeedService
 
     public function buildFeedItems(Product $product, string $channel): array
     {
+        if ($product->exists) {
+            $product->loadMissing(['attributeValues.attribute', 'variants.attributeValues.attribute']);
+        }
+
         $config = $this->channelConfig($product, $channel);
         $productUrl = $this->productUrl($product);
         $variants = $product->variants
@@ -220,7 +230,7 @@ class ProductFeedService
         ?string $productUrl
     ): array {
         $title = trim((string) ($config->custom_title ?: $product->name));
-        $color = trim((string) ($variant?->color_name ?: $product->colorGroup?->name ?: ''));
+        $color = $this->feedColor($product, $variant);
         $size = trim((string) ($variant?->size ?: ''));
         $description = $this->descriptionText($product, $config);
         $imageUrls = $this->imageUrls($product, $variant);
@@ -261,6 +271,7 @@ class ProductFeedService
 
         $itemTitle = trim(collect([$title, $color, $size])->filter()->implode(' '));
         $itemId = $variant?->sku ?: ($variant ? 'variant-'.$variant->id : ($product->sku ?: 'product-'.$product->id));
+        $itemUrl = $productUrl && $variant ? $productUrl.'?'.http_build_query(['variant' => $itemId], '', '&', PHP_QUERY_RFC3986) : $productUrl;
         $groupId = trim((string) ($config->google_item_group_id ?: ($product->sku ?: 'product-'.$product->id)));
         $productType = $this->productType($product);
         $brand = trim((string) ($config->brand ?: $this->defaultBrand()));
@@ -276,7 +287,7 @@ class ProductFeedService
             'item_group_id' => $groupId,
             'title' => $itemTitle,
             'description' => $description,
-            'link' => $productUrl,
+            'link' => $itemUrl,
             'image_link' => $imageUrls['image_link'],
             'additional_image_links' => $imageUrls['additional_image_links'],
             'availability' => $this->availabilityForItem($product, $variant),
@@ -448,6 +459,47 @@ class ProductFeedService
             ->pluck('name')
             ->filter()
             ->implode(' > ');
+    }
+
+    /** Product color groups name families, not the actual color of a SKU. */
+    protected function feedColor(Product $product, ?ProductVariant $variant): string
+    {
+        $variantColors = $this->colorAttributeValues($variant);
+        if ($variantColors !== []) {
+            return implode('/', array_slice($variantColors, 0, 3));
+        }
+
+        $productColors = $this->colorAttributeValues($product);
+        $variantColor = trim((string) $variant?->color_name);
+        $distinctVariantColors = $product->variants->filter(fn (ProductVariant $item): bool => (bool) $item->is_active)
+            ->pluck('color_name')->filter()->map(fn ($value) => mb_strtolower(trim((string) $value)))->unique();
+
+        // True multi-color variants retain their explicit color. A single product
+        // color attribute overrides legacy repeated variant labels (e.g. "Чорний").
+        if ($distinctVariantColors->count() > 1 && $variantColor !== '') {
+            return $variantColor;
+        }
+
+        $catalogColor = implode('/', array_slice($productColors, 0, 3));
+        $override = config('product-feed-colors.'.$product->sku);
+        if (is_array($override) && $catalogColor === ($override['catalog_color'] ?? null)) {
+            return $override['color'];
+        }
+
+        return $catalogColor !== '' ? $catalogColor : $variantColor;
+    }
+
+    /** @return list<string> */
+    protected function colorAttributeValues(Product|ProductVariant|null $model): array
+    {
+        if (! $model || ! $model->relationLoaded('attributeValues')) {
+            return [];
+        }
+
+        return $model->attributeValues
+            ->filter(fn (AttributeValue $value): bool => $value->attribute?->type === ProductAttribute::TYPE_COLOR
+                || in_array(mb_strtolower((string) $value->attribute?->name), ['колір', 'цвет', 'color'], true))
+            ->pluck('value')->map(fn ($value) => trim((string) $value))->filter()->unique()->values()->all();
     }
 
     protected function productUrl(Product $product): ?string

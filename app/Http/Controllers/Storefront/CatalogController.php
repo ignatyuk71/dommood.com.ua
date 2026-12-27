@@ -239,6 +239,11 @@ class CatalogController extends Controller
 
         $serializedProduct = $this->serializeProduct($product);
         $serializedProduct['color_options'] = $this->colorOptions($product, $category);
+        $requestedSku = $request->query('variant');
+        $selectedVariant = is_string($requestedSku) && $requestedSku !== ''
+            ? collect($serializedProduct['variants'])->first(fn (array $variant): bool => (string) $variant['sku'] === $requestedSku)
+            : null;
+
         $seo = $this->seo->metaForProduct($product);
         $canonicalUrl = $seo['canonical_url'] ?? url('/catalog/'.$category->slug.'/'.$product->slug);
         $viewItemPayload = [
@@ -260,12 +265,13 @@ class CatalogController extends Controller
             'footerMenuItems' => $this->menuItems('footer'),
             'category' => $category,
             'product' => $serializedProduct,
+            'selectedVariant' => $selectedVariant,
             'viewItemEventId' => $viewItemEventId,
             'faqItems' => $this->productFaq($serializedProduct, $category->name),
             'relatedProducts' => $this->relatedProductCards($product, $category),
             'freeShippingThresholdCents' => $this->freeShippingThresholdCents(),
             'seo' => $seo,
-            'schemas' => $this->productSchemas($serializedProduct, $category, $canonicalUrl, $storeName),
+            'schemas' => $this->productSchemas($serializedProduct, $category, $canonicalUrl, $storeName, $selectedVariant),
         ]);
     }
 
@@ -830,7 +836,7 @@ class CatalogController extends Controller
         ];
     }
 
-    private function productSchemas(array $product, mixed $category, string $canonicalUrl, string $storeName): array
+    private function productSchemas(array $product, mixed $category, string $canonicalUrl, string $storeName, ?array $selectedVariant = null): array
     {
         $breadcrumbs = [
             [
@@ -875,17 +881,17 @@ class CatalogController extends Controller
             'name' => $product['name'],
             'image' => $images,
             'description' => trim(strip_tags((string) (($product['short_description'] ?? null) ?: ($product['description'] ?? '')))),
-            'sku' => $product['sku'] ?: (string) ($product['id'] ?? ''),
+            'sku' => $selectedVariant['sku'] ?? ($product['sku'] ?: (string) ($product['id'] ?? '')),
             'brand' => [
                 '@type' => 'Brand',
                 'name' => $product['brand']['name'] ?? $storeName,
             ],
             'offers' => [
                 '@type' => 'Offer',
-                'url' => $canonicalUrl,
+                'url' => $selectedVariant ? $canonicalUrl.'?'.http_build_query(['variant' => $selectedVariant['sku']], '', '&', PHP_QUERY_RFC3986) : $canonicalUrl,
                 'priceCurrency' => $product['currency'] ?? 'UAH',
-                'price' => number_format(((int) ($product['price_cents'] ?? 0)) / 100, 2, '.', ''),
-                'availability' => match ($product['stock_status'] ?? Product::STOCK_IN_STOCK) {
+                'price' => number_format(((int) ($selectedVariant['price_cents'] ?? $product['price_cents'] ?? 0)) / 100, 2, '.', ''),
+                'availability' => match ($selectedVariant && ! $selectedVariant['is_available'] ? Product::STOCK_OUT_OF_STOCK : ($product['stock_status'] ?? Product::STOCK_IN_STOCK)) {
                     Product::STOCK_OUT_OF_STOCK => 'https://schema.org/OutOfStock',
                     Product::STOCK_PREORDER => 'https://schema.org/PreOrder',
                     default => 'https://schema.org/InStock',
